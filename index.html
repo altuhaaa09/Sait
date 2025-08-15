@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Description</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #1F2937;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 15px 20px;
+      background-color: #fff;
+      /* border-bottom: 1px solid #eee; */
+    }
+
+    .logo img {
+      height: 100px;
+      padding: 20px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #243A73;
+      transform: translateY(-5px);
+    }
+
+    .btn-small {
+      background-color: #243A73;
+      color: white !important;
+      padding: 6px 14px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icons img {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .icons img:hover {
+      opacity: 0.7;
+    }
+
+
+    .product-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 60px;
+    }
+
+    .product-images {
+      position: relative;
+    }
+
+    .main-img {
+      border-radius: 12px;
+      width: 100%;
+      display: block;
+    }
+
+    .heart-icon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 22px;
+      color: #EF4444;
+    }
+
+    .thumbs {
+      justify-content: center;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .thumbs img {
+      width: 64px;
+      height: 64px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+
+    .product-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #243A73;
+    }
+
+    .product-sub {
+      color: #6B7280;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .product-price {
+      font-size: 40px;
+      font-weight: 700;
+      color: #243A73;
+      margin-bottom: 20px;
+    }
+
+    .price-grid {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .price-card {
+      border: 1px solid #E5E7EB;
+      background-color: #F2F2F2;
+      border-radius: 8px;
+      padding: 40px px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .price-card p {
+      margin-top: -1px;
+      font-size: 20px;
+      color: gray;
+    }
+
+    .price-card h1 {
+      color: #243A73;
+      font-size: 30px;
+      margin-top: -20px;
+    }
+
+    .price-card h2 {
+      color: gray;
+      font-size: 25px;
+      margin-bottom: 1px;
+    }
+
+    .price-discount {
+      font-size: 1px;
+      color: gray;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 14px;
+      border: 1px solid #E5E7EB;
+      background: #243A73;
+      color: white;
+    }
+
+    .btn.white {
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 14px;
+      border: 1px solid #243A73;
+      background: white;
+      color: #243A73;
+    }
+
+    .btn.red {
+      background: #EF4444;
+      color: white;
+      border: none;
+    }
+
+    .icon-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: #4B5563;
+    }
+
+    .icon-list li {
+      margin-bottom: 10px;
+    }
+
+    .description {
+      padding: 0 60px 40px;
+    }
+
+    .description h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .desc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .desc-grid p {
+      font-size: 14px;
+    }
+
+
+    .similar {
+      padding: 40px 60px;
+      background: #F9FAFB;
+    }
+
+    .similar h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .product-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #6B7280;
+      margin: 4px 0;
+    }
+
+    .card .price {
+      font-weight: 600;
+      color: #2563EB;
+    }
+
+    .card .old-price {
+      text-decoration: line-through;
+      color: #9CA3AF;
+      font-size: 12px;
+    }
+
+    .card button {
+      background: #2563EB;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+
+    footer {
+      background: linear-gradient(90deg, #1D4ED8, #2563EB);
+      color: white;
+      padding: 40px 60px;
+    }
+
+    .subscribe-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .subscribe-box input {
+      padding: 10px 14px;
+      border-radius: 6px 0 0 6px;
+      border: none;
+      outline: none;
+      width: 250px;
+    }
+
+    .subscribe-box button {
+      background: #F97316;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 0 6px 6px 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .footer-grid h4 {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .footer-grid a {
+      display: block;
+      color: #BFDBFE;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+
+    .bus {
+      font-size: 20px;
+      margin: 5px;
+    }
+
+    .bu {
+      width: 45px;
+    }
+
+    .gal {
+      width: 37px;
+    }
+
+    .galochka {
+      font-size: 20px;
+    }
+
+    .koshelok {
+      font-size: 20px;
+    }
+
+    .kosh {
+      width: 40px;
+    }
+
+    .flag {
+      font-size: 20px;
+    }
+
+    .fl {
+      width: 40px;
+    }
+
+    .footer-grid a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <header>
+    <div class="logo">
+      <img src="./images/hefgro.png" alt="Logo">
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Services</a>
+      <a href="#">Smart RFQ</a>
+      <a href="#">Smart Contact</a>
+      <a href="#" class="btn-small">Get Started</a>
+    </nav>
+    <div class="icons">
+      <a href="#"><img src="./images/lupa.png" alt="Search"></a>
+      <a href="#"><img src="./images/user.png" alt="User"></a>
+    </div>
+  </header>
+
+
+
+
+  <section class="product-section">
+    <div class="product-images">
+      <span class="heart-icon">❤</span>
+      <img src="images/boots.png" alt="" class="main-img">
+      <div class="thumbs">
+        <button>←</button>
+        <img src="images/boots.png">
+        <img src="images/boots.png">
+        <img src="images/boots.png">
+        <img src="images/boots.png">
+
+        <button>→</button>
+      </div>
+    </div>
+    <div>
+      <h1 class="product-title">Product name for maximum two text lines <br> title could be very long</h1>
+      <p class="product-sub">Product name for maximum two text lines <br> title could be very long</p>
+      <p class="product-price">$30</p>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <h2>20–299</h2>
+          <p>items</p>
+          <h1>$29</h1>
+          <p class="price-discount">23% discount</p>
+        </div>
+        <div class="price-card">
+          <h2>20-299</h2>
+          <p>items</p>
+          <h1>$29</h1>
+          <p class="price-discount">23% discount</p>
+        </div>
+        <div class="price-card">
+          <h2>20-299</h2>
+          <p>items</p>
+          <h1>$29</h1>
+          <p class="price-discount">23% discount</p>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn">WISH LIST</button>
+        <button class="btn red">SMART RFQ</button>
+        <button class="btn white">BUSINESS QUOTES</button>
+      </div>
+
+      <ul class="icon-list">
+        <li class="bus"> <img class="bu" src="images/bus.png" alt=""> Free Shipping on order from $500</li>
+        <li class="galochka"> <img class="gal" src="images/galochka.png" alt="">3 Years Warranty and Support 24/7</li>
+        <li class="koshelok"> <img class="kosh" src="images/koshelok.png" alt="">We accept credit cards, PayPal</li>
+        <li class="flag"> <img class="fl" src="images/flag.png" alt="">Products Made in the United States</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 50px;
+    }
+
+    .sidebar {
+      width: 300px;
+      background: white;
+      border-right: 1px solid #ddd;
+    }
+
+    .sidebar button {
+      width: 100%;
+      padding: 15px;
+      text-align: left;
+      border: none;
+      outline: none;
+      background: none;
+      cursor: pointer;
+      font-size: 14px;
+      border-bottom: 1px solid white;
+    }
+
+    .sidebar button.active {
+      background: #F2F2F2;
+      font-weight: bold;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .tab-btn {
+      color: #0E538C;
+    }
+  </style>
+  </head>
+
+  <body>
+
+    <div class="container">
+      <div class="sidebar">
+        <button class="tab-btn active" data-tab="desc">Description</button>
+        <button class="tab-btn" data-tab="tech">Technical details</button>
+        <button class="tab-btn" data-tab="attach">Attachement</button>
+        <button class="tab-btn" data-tab="ship">Shipping & Payment</button>
+        <button class="tab-btn" data-tab="ask">Ask About product</button>
+        <button class="tab-btn" data-tab="feedback">Feedback</button>
+      </div>
+      <div class="content" id="tab-content">
+        <h3>Description</h3>
+        <p>Sport a sleek casual look with this pair of yellow slip-on shoes from Bugatti. Featuring a suede leather
+          upper and TPR sole, it will ensure optimum comfort to your feet and will provide support...</p>
+        <p><b>Sole Material:</b> TPR &nbsp;&nbsp; <b>Color Family:</b> Yellow &nbsp;&nbsp; <b>Upper Material:</b> Suede
+          Leather</p>
+      </div>
+    </div>
+
+    <script>
+      const tabs = {
+        desc: `
+            
+            <p>Sport a sleek casual look with this pair of yellow slip-on shoes from Bugatti. <br> Featuring a suede leather upper and TPR sole, it will ensure optimum comfort to your feet and will provide support.
+              It has a round-shaped tip that gives it a voguish appeal. Sport a laidback look by wearing it with a pair of grey shorts and a striped T-shirt.</p>
+            <p><b>Sole Material:</b> TPR &nbsp;&nbsp; <b>Color Family:</b> Yellow &nbsp;&nbsp; <b>Upper Material:</b> Suede Leather</p>
+        `,
+        tech: `
+        <h5>Brand Standart_double_door</h5>
+        <h5>Brand Standart_double_door</h5>
+        <h5>Brand Standart_double_door</h5>
+        <h5>Brand Standart_double_door</h5>
+        <h5>Brand Standart_double_door</h5>
+        <h5>Brand Standart_double_door</h5>
+      
+    
+        `,
+        attach: `
+            <h3>Attachement</h3>
+            <p>Product manual and warranty card included.</p>
+        `,
+        ship: `
+            <h3>Shipping & Payment</h3>
+            <p>Free shipping worldwide. Payment via credit card, PayPal, or bank transfer.</p>
+        `,
+        ask: `
+            <h3>Ask About product</h3>
+            <p>Have questions? Contact us via our support page.</p>
+        `,
+        feedback: `
+            <h3>Feedback</h3>
+            <p> Excellent quality and fast delivery!</p>
+        `
+      };
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      const content = document.getElementById('tab-content');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          content.innerHTML = tabs[btn.dataset.tab];
+        });
+      });
+    </script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #fff;
+      }
+
+      .container {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .container img {
+        width: 300px;
+        border-radius: 10px;
+      }
+
+      .text h2 {
+        color: #0E538C;
+        margin: 0 0 10px;
+      }
+
+      .text p {
+        color: #555;
+        line-height: 1.5;
+        font-size: 15px;
+      }
+    </style>
+    </head>
+
+    <body>
+
+      <div class="container">
+        <img src="images/image copy.png" alt="Shoe">
+        <div class="text">
+          <h2>Descrition</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+            aliquip ex ea commodo consequat.Lorem ipsum dolor
+            sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+            enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+            consequat.Lorem ipsum dolor sit amet, consectetur </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="text">
+          <h2>Description</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim
+            veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Lorem ipsum dolor
+            sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+            enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+            consequat.Lorem ipsum dolor sit amet, consectetur </p>
+        </div>
+        <img src="images/image copy.png" alt="Shoe">
+      </div>
+
+      <div class="container">
+        <img src="images/image copy.png" alt="Shoe">
+        <div class="text">
+          <h2>Descrition</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+            ea commodo consequat.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+            laboris nisi ut aliquip ex ea commodo consequat.Lorem ipsum dolor sit amet, consectetur </p>
+        </div>
+      </div>
+      <section class="similar">
+        <h2>Similar Products</h2>
+        <div class="product-cards">
+          <div class="card">
+            <img src="images/image.png">
+            <h3>Nike Shoe</h3>
+            <p>Men flex comfortable</p>
+            <p class="old-price">$19.48</p>
+            <p class="price">$6.48</p>
+            <button>ADD TO CART</button>
+          </div>
+          <div class="card">
+            <img src="images/image.png">
+            <h3>Nike Shoe</h3>
+            <p>Men flex comfortable</p>
+            <p class="old-price">$19.48</p>
+            <p class="price">$6.48</p>
+
+          </div>
+          <div class="card">
+            <img src="images/image.png">
+            <h3>Nike Shoe</h3>
+            <p>Men flex comfortable</p>
+            <p class="old-price">$19.48</p>
+            <p class="price">$6.48</p>
+
+          </div>
+          <div class="card">
+            <img src="images/image.png">
+            <h3>Nike Shoe</h3>
+            <p>Men flex comfortable</p>
+            <p class="old-price">$19.48</p>
+            <p class="price">$6.48</p>
+
+          </div>
+
+
+
+
+
+          <!-- еще карточки -->
+        </div>
+      </section>
+      <style>
+        body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+        }
+
+
+        .subscribe-section {
+          background-color: #233b75;
+          text-align: center;
+          padding: 50px 20px;
+          color: white;
+        }
+
+        .subscribe-section h2 {
+          margin-bottom: 10px;
+          font-weight: 600;
+          letter-spacing: 1px;
+        }
+
+        .subscribe-section p {
+          max-width: 600px;
+          margin: 0 auto 25px;
+          font-size: 14px;
+          color: #cfd8e3;
+        }
+
+        .subscribe-form {
+          display: flex;
+          justify-content: center;
+          max-width: 600px;
+          margin: auto;
+          overflow: hidden;
+          border-radius: 8px;
+          background-color: white;
+        }
+
+        .subscribe-form input {
+          flex: 1;
+          padding: 15px;
+          border: none;
+          outline: none;
+          font-size: 14px;
+          color: #333;
+        }
+
+        .subscribe-form button {
+          background-color: #ff5a00;
+          color: white;
+          border: none;
+          padding: 0 30px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 14px;
+          letter-spacing: 1px;
+        }
+
+        .subscribe-form button:hover {
+          background-color: #e04f00;
+        }
+
+
+        footer {
+          background: linear-gradient(to right, #0a3d62, #1e90ff);
+          color: #fff;
+          padding: 50px 20px;
+          font-family: Arial, sans-serif;
+          background-image: url(images/social.png);
+        }
+
+        .footer-container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+          gap: 20px;
+          max-width: 1200px;
+          margin: auto;
+
+        }
+
+        .footer-logo h2 {
+          font-size: 24px;
+          margin-bottom: 10px;
+        }
+
+        .footer-logo p {
+          font-size: 14px;
+          line-height: 1.5;
+          margin-bottom: 15px;
+        }
+
+        .social-icons a {
+          color: #fff;
+          font-size: 18px;
+          margin-right: 10px;
+          transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+          color: #ffd700;
+        }
+
+        .footer-links h3 {
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+
+        .footer-links ul {
+          list-style: none;
+          padding: 0;
+        }
+
+        .footer-links ul li {
+          margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+          color: #fff;
+          text-decoration: none;
+          font-size: 14px;
+          transition: 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+          color: #ffd700;
+        }
+
+        .footer-subscribe h3 {
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+
+        .footer-subscribe form {
+          display: flex;
+        }
+
+        .footer-subscribe input {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 4px 0 0 4px;
+          outline: none;
+        }
+
+        .footer-subscribe button {
+          padding: 10px 15px;
+          border: none;
+          background: #ffd700;
+          color: #000;
+          border-radius: 0 4px 4px 0;
+          cursor: pointer;
+          font-size: 18px;
+          transition: 0.3s;
+        }
+
+        .footer-subscribe button:hover {
+          background: #ffae00;
+        }
+
+        .logo-text {
+          font-size: 14px;
+          color: #cfd8e3;
+          margin-bottom: 20px;
+          line-height: 1.5;
+        }
+
+        .social-icons a {
+          color: white;
+          margin-right: 12px;
+          font-size: 16px;
+          transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+          color: #ff5a00;
+        }
+
+
+        .subscribe-small {
+          display: flex;
+          border-radius: 6px;
+          overflow: hidden;
+          max-width: 230px;
+          margin-top: 10px;
+        }
+
+        .subscribe-small input {
+          padding: 10px;
+          border: none;
+          outline: none;
+          flex: 1;
+          font-size: 13px;
+          color: #333;
+        }
+
+        .subscribe-small button {
+          background-color: #2d89b0;
+          border: none;
+          color: white;
+          padding: 0 15px;
+          cursor: pointer;
+        }
+
+        .subscribe-small button:hover {
+          background-color: #237596;
+        }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+          .footer-container {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+
+        @media (max-width: 500px) {
+          .footer-container {
+            grid-template-columns: 1fr;
+          }
+
+          .subscribe-form {
+            flex-direction: column;
+          }
+
+          .subscribe-form button {
+            width: 100%;
+            padding: 15px;
+          }
+        }
+      </style>
+        <div class="subscribe-section">
+          <h2>JOIN OUR MAILING LIST</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolor</p>
+          <form class="subscribe-form">
+            <input type="email" placeholder="ENTER YOUR EMAIL ADDRESS" required>
+            <button type="submit">SUBSCRIBE</button>
+          </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer-container">
+            <div class="footer-logo">
+              <h2>LOGO</h2>
+              <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur vel dignissimos velit laboriosam
+                vitae.
+              </p>
+              <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-google"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+
+            <div class="footer-links">
+              <h3>My Account</h3>
+              <ul>
+                <li><a href="#">Authors</a></li>
+                <li><a href="#">Collection</a></li>
+                <li><a href="#">Author Profile</a></li>
+                <li><a href="#">Create Collection</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links">
+              <h3>Resources</h3>
+              <ul>
+                <li><a href="#">Help & Support</a></li>
+                <li><a href="#">Live Auctions</a></li>
+                <li><a href="#">Item Details</a></li>
+                <li><a href="#">Activity</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-links">
+              <h3>Community</h3>
+              <ul>
+                <li><a href="#">Join Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Our Blog</a></li>
+                <li><a href="#">Demos</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-subscribe">
+              <h3>Subscribe Us</h3>
+              <form>
+                <input type="email" placeholder="hello@example.com" required>
+                <button type="submit">&#10148;</button>
+              </form>
+            </div>
+          </div>
+        </footer>
+        </div>
+</body>
+</html>
